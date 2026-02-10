@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Makes Top-Performing Spirits Brands Succeed</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg: #f8f9fb;
+            --card: #ffffff;
+            --border: #e2e5ea;
+            --text: #1a1d27;
+            --text-muted: #5f6776;
+            --accent: #4f46e5;
+            --accent-light: #4338ca;
+            --green: #16a34a;
+            --red: #dc2626;
+            --amber: #d97706;
+            --teal: #0d9488;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #eef2ff 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #1e1b4b;
+        }
+
+        .hero .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero .date {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .three-words {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2.5rem 0 3rem;
+            flex-wrap: wrap;
+        }
+
+        .three-words .word {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem 2.5rem;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .three-words .word h3 {
+            font-size: 1.5rem;
+            color: var(--accent-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .three-words .word p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 3rem 0 0.5rem;
+            color: var(--text);
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .chart-container {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .chart-container h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .chart-container .chart-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-wrap {
+            position: relative;
+            width: 100%;
+            max-height: 500px;
+        }
+
+        /* Pillars */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin: 2rem 0;
+        }
+
+        .pillar-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .pillar-card .pillar-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .pillar-card .pillar-num {
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.8rem;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pillar-card .pillar-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .pillar-card .pillar-weight {
+            font-size: 0.8rem;
+            color: var(--accent-light);
+            margin-left: auto;
+            font-weight: 600;
+        }
+
+        .pillar-card .pillar-example {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .pillar-card .pillar-example strong {
+            color: var(--green);
+        }
+
+        .pillar-card .pillar-example .loser {
+            color: var(--red);
+        }
+
+        /* Tables */
+        .data-table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        thead th {
+            background: var(--card);
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+        }
+
+        tbody td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        tbody tr:hover { background: rgba(79, 70, 229, 0.04); }
+
+        .badge {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-green { background: rgba(22,163,74,0.1); color: var(--green); }
+        .badge-red { background: rgba(220,38,38,0.1); color: var(--red); }
+        .badge-amber { background: rgba(217,119,6,0.1); color: var(--amber); }
+
+        /* Category sections */
+        .category-section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .category-section h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .category-section .cat-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .vs-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .vs-box {
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            font-size: 0.85rem;
+        }
+
+        .vs-box.winner {
+            background: rgba(22, 163, 74, 0.05);
+            border: 1px solid rgba(22, 163, 74, 0.2);
+        }
+
+        .vs-box.loser {
+            background: rgba(220, 38, 38, 0.05);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+        }
+
+        .vs-box h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .vs-box.winner h4 { color: var(--green); }
+        .vs-box.loser h4 { color: var(--red); }
+
+        .vs-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .vs-box ul li {
+            padding: 0.2rem 0;
+            color: var(--text-muted);
+        }
+
+        .vs-box ul li::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .vs-box.winner ul li::before { background: var(--green); }
+        .vs-box.loser ul li::before { background: var(--red); }
+
+        /* Formula */
+        .formula-box {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #3730a3 100%);
+            border: none;
+            border-radius: 20px;
+            padding: 2rem 2.5rem;
+            margin: 2.5rem 0;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(79, 70, 229, 0.25), 0 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .formula-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(129, 120, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .formula-box .formula-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(199, 194, 255, 0.8);
+            margin-bottom: 0.5rem;
+        }
+
+        .formula-box h3 {
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1.25rem;
+        }
+
+        .formula-box .formula-intro {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: rgba(224, 222, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto 1.25rem auto;
+        }
+
+        .formula-factors {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            max-width: 820px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .formula-factor {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            padding: 0.6rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #ffffff;
+            backdrop-filter: blur(4px);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .formula-factor:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .formula-factor .factor-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .formula-plus {
+            color: rgba(199, 194, 255, 0.5);
+            font-size: 1.1rem;
+            font-weight: 300;
+            display: flex;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .formula-box { padding: 1.5rem 1.25rem; }
+            .formula-box h3 { font-size: 1.6rem; }
+        }
+
+        /* Anti-pattern */
+        .anti-pattern {
+            background: rgba(220, 38, 38, 0.04);
+            border: 1px solid rgba(220, 38, 38, 0.15);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .anti-pattern h3 {
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        .anti-pattern ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .anti-pattern ul li {
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .anti-pattern ul li::before {
+            content: "\2717";
+            color: var(--red);
+            margin-right: 0.6rem;
+            font-weight: bold;
+        }
+
+        /* Sources */
+        /* Case study */
+        .executive-summary {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem 2.5rem;
+            margin: 2.5rem 0;
+            font-size: 0.95rem;
+            line-height: 1.75;
+            color: var(--text);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .executive-summary h3 {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        /* Prediction model */
+        .prediction-model {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .prediction-model h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .prediction-model .pm-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .pm-factor-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pm-factor-row:last-child { border-bottom: none; }
+
+        .pm-weight {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 50px;
+            text-align: right;
+        }
+
+        .pm-bar-wrap {
+            flex: 1;
+        }
+
+        .pm-factor-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .pm-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: #e2e5ea;
+        }
+
+        .pm-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: var(--accent);
+        }
+
+        .pm-example {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            min-width: 200px;
+            max-width: 280px;
+        }
+
+        .pm-interpretation {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            background: rgba(79, 70, 229, 0.04);
+            border: 1px solid rgba(79, 70, 229, 0.12);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .pm-interpretation strong { color: var(--text); }
+
+        .pm-score-examples {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .pm-score-card {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .pm-score-card .pm-brand-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .pm-score-card .pm-score-num {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .pm-score-card .pm-score-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .pm-score-card.high { background: rgba(22,163,74,0.05); }
+        .pm-score-card.high .pm-score-num { color: var(--green); }
+        .pm-score-card.mid { background: rgba(217,119,6,0.05); }
+        .pm-score-card.mid .pm-score-num { color: var(--amber); }
+        .pm-score-card.low { background: rgba(220,38,38,0.05); }
+        .pm-score-card.low .pm-score-num { color: var(--red); }
+
+        @media (max-width: 700px) {
+            .pm-factor-row { flex-direction: column; align-items: flex-start; }
+            .pm-example { min-width: auto; }
+            .pm-score-examples { grid-template-columns: 1fr; }
+        }
+
+        .case-study {
+            background: var(--card);
+            border: 1px solid rgba(217, 119, 6, 0.25);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .case-study-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--amber);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-study h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .case-study .cs-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 4px;
+            bottom: 4px;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.25rem;
+        }
+
+        .timeline-item:last-child { padding-bottom: 0; }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: var(--card);
+        }
+
+        .timeline-item.rise::before { border-color: var(--green); background: rgba(22,163,74,0.15); }
+        .timeline-item.peak::before { border-color: var(--amber); background: rgba(217,119,6,0.15); }
+        .timeline-item.decline::before { border-color: var(--red); background: rgba(220,38,38,0.15); }
+        .timeline-item.pivot::before { border-color: var(--accent); background: rgba(79,70,229,0.15); }
+
+        .timeline-year {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.15rem;
+        }
+
+        .timeline-event {
+            font-size: 0.9rem;
+        }
+
+        .timeline-item.rise .timeline-event { color: var(--green); }
+        .timeline-item.peak .timeline-event { color: var(--amber); }
+        .timeline-item.decline .timeline-event { color: var(--red); }
+        .timeline-item.pivot .timeline-event { color: var(--accent-light); }
+
+        .timeline-detail {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .cs-lessons {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .cs-lessons h4 {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            color: var(--amber);
+        }
+
+        .cs-lessons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .cs-lesson-item {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding: 0.75rem 1rem;
+            background: rgba(217, 119, 6, 0.04);
+            border-radius: 8px;
+            border: 1px solid rgba(217, 119, 6, 0.12);
+        }
+
+        .cs-lesson-item strong {
+            color: var(--text);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        @media (max-width: 700px) {
+            .cs-lessons-grid { grid-template-columns: 1fr; }
+        }
+
+        .sources {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .sources h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .sources-grid a {
+            color: var(--accent-light);
+            font-size: 0.8rem;
+            text-decoration: none;
+            padding: 0.3rem 0;
+        }
+
+        .sources-grid a:hover { text-decoration: underline; }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 1.6rem; }
+            .vs-row { grid-template-columns: 1fr; }
+            .pillars { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="date">Full-Year 2025 Data | Published February 2026</div>
+    <h1>What Makes Top-Performing Spirits Brands Succeed?</h1>
+    <p class="subtitle">A brand-level analysis identifying the seven factors that separate winners from losers in the U.S. spirits market, with named brands and performance data.</p>
+</div>
+
+<div class="container">
+
+    <!-- Formula - at very top -->
+    <div class="formula-box">
+        <div class="formula-label">Core Finding</div>
+        <h3>The Brand Success Formula</h3>
+        <p class="formula-intro">A spirits brand is most likely to succeed when it combines all seven of these factors:</p>
+        <div class="formula-factors">
+            <span class="formula-factor"><span class="factor-num">1</span> Authentic Origin Story</span>
+            <span class="formula-plus">+</span>
+            <span class="formula-factor"><span class="factor-num">2</span> Accessible Premium Pricing ($20-55)</span>
+            <span class="formula-plus">+</span>
+            <span class="formula-factor"><span class="factor-num">3</span> Deep Distribution</span>
+            <span class="formula-plus">+</span>
+            <span class="formula-factor"><span class="factor-num">4</span> Cultural Occasion Ownership</span>
+            <span class="formula-plus">+</span>
+            <span class="formula-factor"><span class="factor-num">5</span> Disciplined Innovation</span>
+            <span class="formula-plus">+</span>
+            <span class="formula-factor"><span class="factor-num">6</span> Quality Credentials</span>
+            <span class="formula-plus">+</span>
+            <span class="formula-factor"><span class="factor-num">7</span> Scale Advantages</span>
+        </div>
+    </div>
+
+    <!-- Executive Summary -->
+    <div class="executive-summary">
+        <h3>Executive Summary</h3>
+        <p>This analysis of 2025 U.S. spirits brand performance identifies seven key factors that drive brand success. Using data from NABCA, DISCUS, NielsenIQ, and Impact Databank, we examined 12 major brands and found that top performers share a common profile: an authentic origin story, accessible premium pricing ($20-55), deep on- and off-premise distribution, ownership of a specific cultural occasion, a disciplined innovation ladder, transparent quality credentials, and scale advantages. The brands that best embody these factors &mdash; Don Julio, Maker's Mark, and Tito's &mdash; are the strongest market performers, while brands lacking most of them &mdash; Smirnoff and New Amsterdam &mdash; are all declining. Notably, Casamigos demonstrates that celebrity association can build extraordinary launch value (a $1B acquisition) but is insufficient for sustained growth without deeper brand investment. We recommend that brand strategists prioritize heritage-based positioning over celebrity endorsement, target the $20-55 accessible premium tier, invest in on-premise bartender advocacy as a leading indicator for retail pull, and develop format extensions (particularly spirits-based RTDs) as growth multipliers rather than standalone strategies.</p>
+    </div>
+
+    <!-- CHART 1: Brand Growth -->
+    <h2 class="section-title">Winners vs. Losers: 2025 Brand Growth</h2>
+    <p class="section-subtitle">Year-over-year volume or revenue growth for specific brands. The gap between top performers and decliners is stark.</p>
+
+    <div class="chart-container">
+        <h3>2025 YoY Growth by Brand</h3>
+        <p class="chart-desc">Percentage change in volume/revenue. Green = growth, red = decline. Data from NABCA, DISCUS, Impact Databank, and NielsenIQ.</p>
+        <div class="chart-wrap">
+            <canvas id="growthChart"></canvas>
+        </div>
+    </div>
+
+    <!-- 7 Pillars -->
+    <h2 class="section-title">The Seven Pillars of Brand Success</h2>
+    <p class="section-subtitle">Weighted factors that predict whether a spirits brand will outperform its category.</p>
+
+    <div class="pillars">
+        <div class="pillar-card">
+            <div class="pillar-header">
+                <span class="pillar-num">1</span>
+                <span class="pillar-name">Authentic Origin Story</span>
+                <span class="pillar-weight">20%</span>
+            </div>
+            <p class="pillar-example"><strong>Tito's</strong>: one founder, one dog, $2.6B on a single brand. <strong>Uncle Nearest</strong>: $1.1B built on a documented historical revelation. <br>Casamigos proved celebrity origin can launch a brand (sold for $1B in 2017), but sustaining it requires more &mdash; see case study below.</p>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-header">
+                <span class="pillar-num">2</span>
+                <span class="pillar-name">Price-Tier Precision ($20-55)</span>
+                <span class="pillar-weight">18%</span>
+            </div>
+            <p class="pillar-example"><strong>Lunazul +37% at ~$20</strong>. <strong>Don Julio +35% at ~$50</strong>. The "accessible premium" sweet spot captures trade-up and trade-down consumers. <br><span class="loser">Value vodkas all declined. Mid-price ($50-99) lost 0.5 pts of share.</span></p>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-header">
+                <span class="pillar-num">3</span>
+                <span class="pillar-name">Distribution Depth</span>
+                <span class="pillar-weight">16%</span>
+            </div>
+            <p class="pillar-example"><strong>Tito's</strong>: #1 in NABCA control states by 2:1 margin. <strong>Espolon</strong>: built on-premise first, then expanded to retail. <br><span class="loser">25% of craft distillers closed in 2025 due to distribution barriers.</span></p>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-header">
+                <span class="pillar-num">4</span>
+                <span class="pillar-name">Cultural Occasion Ownership</span>
+                <span class="pillar-weight">14%</span>
+            </div>
+            <p class="pillar-example"><strong>Aperol</strong> = the spritz moment (+11%). <strong>Surfside</strong> = casual summer (+270%). <strong>Buchanan's</strong> = Hispanic celebration. <br><span class="loser">New Amsterdam, Svedka: no occasion, bought on convenience alone.</span></p>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-header">
+                <span class="pillar-num">5</span>
+                <span class="pillar-name">Innovation Ladder</span>
+                <span class="pillar-weight">12%</span>
+            </div>
+            <p class="pillar-example"><strong>Crown Royal Blackberry</strong>: +625K incremental cases. <strong>Elijah Craig Barrel Proof Rye</strong>: Whisky of the Year. Flavors as entry, premium as aspiration. <br><span class="loser">Scatter-shot innovation (too many SKUs, no clear ladder) dilutes brand identity.</span></p>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-header">
+                <span class="pillar-num">6</span>
+                <span class="pillar-name">Transparency &amp; Credibility</span>
+                <span class="pillar-weight">10%</span>
+            </div>
+            <p class="pillar-example"><strong>Additive-free tequilas</strong> growing 10x category rate. <strong>Maker's Mark</strong>: Estate Whiskey Certified, regenerative farming. <br><span class="loser">Diageo tequilas face class-action lawsuits over 100% agave claims.</span></p>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-header">
+                <span class="pillar-num">7</span>
+                <span class="pillar-name">Scale / Portfolio Leverage</span>
+                <span class="pillar-weight">10%</span>
+            </div>
+            <p class="pillar-example"><strong>Sazerac</strong>: #1 US spirits supplier, $5B, 500+ brands. <strong>Heaven Hill</strong>: Supplier of the Year, driving Lunazul + Elijah Craig + Evan Williams. <br><span class="loser">89% of craft distillers share just 11% of craft sales.</span></p>
+        </div>
+    </div>
+
+    <!-- Category Breakdowns -->
+    <h2 class="section-title">Category Deep Dives: Winners vs. Losers</h2>
+    <p class="section-subtitle">What separates top brands from underperformers within the same spirits category.</p>
+
+    <!-- Vodka -->
+    <div class="category-section">
+        <h3>Vodka</h3>
+        <p class="cat-sub">Tito's owns 44% of US vodka with $2.6B retail. Every other major vodka brand is declining.</p>
+        <div class="vs-row">
+            <div class="vs-box winner">
+                <h4>Tito's (~12M cases, flat)</h4>
+                <ul>
+                    <li>Single product, single price ($20-25), single story for 25+ years</li>
+                    <li>Authentic founder narrative (Tito Beveridge + DogJo)</li>
+                    <li>Community-driven marketing: 162% engagement increase</li>
+                    <li>"Vodka for Dog People" philanthropy builds emotional loyalty</li>
+                    <li>Never deep-discounted; consistent pricing builds trust</li>
+                </ul>
+            </div>
+            <div class="vs-box loser">
+                <h4>Smirnoff (-5%), Absolut (-3.3%), Svedka (-3%)</h4>
+                <ul>
+                    <li>Corporate brands competing on price with no emotional hook</li>
+                    <li>No clear founder or origin narrative</li>
+                    <li>Art-bottle campaigns feel like 1990s marketing</li>
+                    <li>Value consumers defecting to RTDs at same price</li>
+                    <li>Functionally interchangeable at the shelf</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tequila -->
+    <div class="category-section">
+        <h3>Tequila</h3>
+        <p class="cat-sub">Heritage-led brands are currently outperforming. But Casamigos &mdash; a $1B acquisition and one of the most successful spirits launches ever &mdash; shows that the celebrity model can build enormous value, even if sustaining growth post-acquisition is a different challenge.</p>
+        <div class="vs-row">
+            <div class="vs-box winner">
+                <h4>Don Julio (+35%), Lunazul (+37%), Espolon (+15%)</h4>
+                <ul>
+                    <li>Don Julio: 1942 founding, #1 in 17% of world's best bars</li>
+                    <li>Lunazul: accessible at ~$20, Heaven Hill distribution</li>
+                    <li>Espolon: built on-premise first, authentic Day of the Dead identity</li>
+                    <li>Don Julio earned first ARA environmental certification</li>
+                    <li>Clear price ladders from blanco through ultra-premium</li>
+                </ul>
+            </div>
+            <div class="vs-box loser">
+                <h4>Jose Cuervo (-6.4%), Mid-Tier Celebrity Brands</h4>
+                <ul>
+                    <li>Cuervo: still #1 by volume but shedding cases; brand fatigue at mass tier</li>
+                    <li>Flood of celebrity entrants commoditized the $40-50 tier</li>
+                    <li>Category growth decelerating from double-digit to low single-digit</li>
+                    <li>Additive/agave class-action lawsuits creating credibility headwinds</li>
+                    <li>Consumers shifting to additive-free and transparent brands</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Casamigos Case Study -->
+    <div class="case-study">
+        <div class="case-study-label">Case Study</div>
+        <h3>Casamigos: From $1 Billion Exit to -20.7% Decline</h3>
+        <p class="cs-subtitle">One of the most successful spirits brand launches in history reveals what it takes to build &mdash; and what it takes to sustain &mdash; a top-performing brand.</p>
+
+        <div class="timeline">
+            <div class="timeline-item rise">
+                <div class="timeline-year">2013 &mdash; Launch</div>
+                <div class="timeline-event">Founded by George Clooney, Rande Gerber &amp; Mike Meldman</div>
+                <div class="timeline-detail">Born from genuine personal use: the founders created a tequila for their own Cabo house parties. The "house tequila" origin story was authentic and resonated with consumers. The brand name means "house of friends."</div>
+            </div>
+            <div class="timeline-item rise">
+                <div class="timeline-year">2013-2017 &mdash; Explosive Growth</div>
+                <div class="timeline-event">Grew from startup to ~700K cases in 4 years</div>
+                <div class="timeline-detail">Built through celebrity buzz, on-premise seeding, and word-of-mouth. Clooney's personal advocacy felt genuine, not like paid endorsement. The smooth, approachable flavor profile attracted new-to-tequila drinkers.</div>
+            </div>
+            <div class="timeline-item peak">
+                <div class="timeline-year">2017 &mdash; The $1 Billion Acquisition</div>
+                <div class="timeline-event">Diageo acquired Casamigos for up to $1B</div>
+                <div class="timeline-detail">One of the largest celebrity spirits deals in history. Validated the celebrity-brand model and sparked a wave of imitators (818, Teremana, Lobos, Cincoro, and dozens more). At this point, Casamigos was an unqualified success story.</div>
+            </div>
+            <div class="timeline-item peak">
+                <div class="timeline-year">2018-2022 &mdash; Continued Growth Under Diageo</div>
+                <div class="timeline-event">Scaled to ~3M cases with corporate distribution</div>
+                <div class="timeline-detail">Diageo's distribution network pushed Casamigos into new markets. Volume grew significantly. But the tequila category was simultaneously flooded with celebrity brands, and the original "Clooney's personal tequila" narrative began to dilute.</div>
+            </div>
+            <div class="timeline-item decline">
+                <div class="timeline-year">2023-2024 &mdash; Headwinds Build</div>
+                <div class="timeline-event">Growth stalled, then reversed</div>
+                <div class="timeline-detail">Diageo acknowledged "low consumer awareness" as a core problem &mdash; consumers knew Clooney but didn't always connect him to Casamigos. Celebrity tequila fatigue set in as 200+ brands competed for the same shelf space. Additive/agave lawsuits created credibility questions.</div>
+            </div>
+            <div class="timeline-item decline">
+                <div class="timeline-year">2025 &mdash; Sharp Correction</div>
+                <div class="timeline-event">Volume declined ~20.7% to ~2.4M cases</div>
+                <div class="timeline-detail">Meanwhile, sister brand Don Julio (also Diageo-owned) grew +35% with the same distribution infrastructure. Same parent company, same salesforce, opposite outcomes. The difference: Don Julio invested in heritage, transparency (ARA certification), and omnichannel cultural embedding. Casamigos leaned on fading celebrity association.</div>
+            </div>
+            <div class="timeline-item pivot">
+                <div class="timeline-year">Late 2025 &mdash; Reset Attempt</div>
+                <div class="timeline-event">Diageo launches "Anything Goes" campaign + RTD line</div>
+                <div class="timeline-detail">New brand platform shifts from celebrity to lifestyle positioning. RTD cocktail cans launched in October 2025. Whether this pivot can reverse the decline remains to be seen &mdash; the brand still has 2.4M cases, Diageo distribution, and significant awareness to build from.</div>
+            </div>
+        </div>
+
+        <div class="cs-lessons">
+            <h4>What Casamigos Teaches Us About Brand Success</h4>
+            <div class="cs-lessons-grid">
+                <div class="cs-lesson-item">
+                    <strong>Celebrity can ignite, but can't sustain alone</strong>
+                    Clooney's authenticity powered the launch and the $1B exit. But once acquired, the brand needed to build identity beyond the celebrity. The lesson isn't that celebrity brands fail &mdash; it's that celebrity is a launch strategy, not a long-term moat.
+                </div>
+                <div class="cs-lesson-item">
+                    <strong>The $1B exit WAS the success</strong>
+                    By any startup metric, Casamigos is one of the greatest brand-building success stories in spirits history. The 2025 decline is a post-acquisition sustainability challenge, not a failure of the original brand strategy.
+                </div>
+                <div class="cs-lesson-item">
+                    <strong>Category flooding punishes first movers</strong>
+                    Casamigos proved the celebrity tequila model, which attracted dozens of copycats. The resulting flood of $40-50 celebrity tequilas commoditized the exact tier Casamigos created. Success invited competition that eroded its differentiation.
+                </div>
+                <div class="cs-lesson-item">
+                    <strong>Same distribution, different outcomes</strong>
+                    Don Julio (+35%) vs. Casamigos (-20.7%) under the same Diageo roof proves that distribution is necessary but not sufficient. Brand identity, heritage investment, and transparency (Don Julio's ARA certification) are what convert distribution into sustained growth.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bourbon/Whiskey -->
+    <div class="category-section">
+        <h3>Bourbon &amp; Whiskey</h3>
+        <p class="cat-sub">Flavor gateways, scarcity strategy, and award momentum separate winners from the declining middle.</p>
+        <div class="vs-row">
+            <div class="vs-box winner">
+                <h4>Crown Royal (+3.8%), Elijah Craig, Woodford (+22%)</h4>
+                <ul>
+                    <li>Crown Royal Blackberry: 625K incremental cases as gateway</li>
+                    <li>Elijah Craig: Whisky of the Year (first rye to win)</li>
+                    <li>Buffalo Trace: scarcity flywheel drives entire Sazerac portfolio</li>
+                    <li>Woodford surpassed Johnnie Walker on-premise</li>
+                    <li>Uncle Nearest: $1.1B valuation, 200K+ distillery visitors/year</li>
+                </ul>
+            </div>
+            <div class="vs-box loser">
+                <h4>Craft Whiskey (-6.1%), Generic Mid-Shelf</h4>
+                <ul>
+                    <li>American whiskey category declined 0.9% overall</li>
+                    <li>Craft distillers: 25% closed, structural distribution disadvantage</li>
+                    <li>$45 craft bourbon cannot prove it is better than $30 established brand</li>
+                    <li>No awards, no scarcity, no entry-point flavors</li>
+                    <li>Too many SKUs (bourbon, rye, gin, vodka) mastering none</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- RTDs -->
+    <div class="category-section">
+        <h3>RTDs (Ready-to-Drink)</h3>
+        <p class="cat-sub">The only double-digit growth segment. Real spirits + familiar cocktails + convenient format.</p>
+        <div class="vs-row">
+            <div class="vs-box winner">
+                <h4>High Noon (~24M cases), Surfside (+270%)</h4>
+                <ul>
+                    <li>Made with real spirits and real fruit juice/tea</li>
+                    <li>Familiar serves in cans: vodka soda, vodka iced tea, Jack & Coke</li>
+                    <li>Surfside 19.2oz can creates new c-store/stadium occasion at $3.50</li>
+                    <li>High Noon owns 65% of spirit-based seltzer share</li>
+                    <li>RTDs are gateway to parent brand, not cannibalization</li>
+                </ul>
+            </div>
+            <div class="vs-box loser">
+                <h4>Malt-Based Seltzers (-14 pts share)</h4>
+                <ul>
+                    <li>White Claw losing share to spirit-based alternatives</li>
+                    <li>Consumers actively choosing "real spirits in a can"</li>
+                    <li>Malt base perceived as less authentic and lower quality</li>
+                    <li>Lack of brand equity from a parent spirits brand</li>
+                    <li>Generic/unknown RTD brands cannot compete on distribution</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Anti-Pattern -->
+    <div class="anti-pattern">
+        <h3>The Anti-Pattern: How Brands Lose</h3>
+        <ul>
+            <li><strong>Celebrity as sole long-term strategy</strong> &mdash; Celebrity can build massive launch value (Casamigos sold for $1B), but sustaining growth post-acquisition requires heritage, transparency, and product differentiation beyond the famous name</li>
+            <li><strong>Competing on price alone in a commoditized tier</strong> &mdash; Smirnoff -5%, Svedka -3%, New Amsterdam -2%</li>
+            <li><strong>Small craft scale without distribution solutions</strong> &mdash; 25% of craft distillers closed; 89% share just 11% of craft sales</li>
+            <li><strong>No cultural occasion or emotional hook</strong> &mdash; New Amsterdam, Svedka: functionally interchangeable, zero cultural pull</li>
+            <li><strong>Cannot prove quality claims at premium prices</strong> &mdash; Additive lawsuits; consumer skepticism toward unverified craft claims</li>
+            <li><strong>Reactive innovation instead of strategic</strong> &mdash; Launching RTDs or new campaigns after a steep decline reads as damage control, not brand building. Absolut Tabasco felt disconnected from brand DNA</li>
+            <li><strong>Spreading too thin across categories</strong> &mdash; Craft distillers making bourbon, rye, gin, vodka, and rum simultaneously, mastering none</li>
+        </ul>
+    </div>
+
+    <!-- Top Brands Table -->
+    <h2 class="section-title">2025 Brand Performance Scoreboard</h2>
+    <p class="section-subtitle">Named brands with volume estimates, growth rates, and key performance metrics.</p>
+
+    <div class="data-table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Brand</th>
+                    <th>Category</th>
+                    <th>~2025 Volume</th>
+                    <th>YoY Growth</th>
+                    <th>Key Metric</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Tito's</strong></td>
+                    <td>Vodka</td>
+                    <td>~12M cases</td>
+                    <td><span class="badge badge-amber">Flat</span></td>
+                    <td>$2.6B retail; 44% US vodka share; #1 in control states by 2:1</td>
+                </tr>
+                <tr>
+                    <td><strong>High Noon</strong></td>
+                    <td>RTD</td>
+                    <td>~24M cases</td>
+                    <td><span class="badge badge-green">+11.7%</span></td>
+                    <td>65% spirit-based seltzer share</td>
+                </tr>
+                <tr>
+                    <td><strong>Surfside</strong></td>
+                    <td>RTD</td>
+                    <td>~10-12M cases</td>
+                    <td><span class="badge badge-green">+270%</span></td>
+                    <td>Fastest-growing alcohol brand in US retail</td>
+                </tr>
+                <tr>
+                    <td><strong>Don Julio</strong></td>
+                    <td>Tequila</td>
+                    <td>~3.3M+ cases</td>
+                    <td><span class="badge badge-green">+28-35%</span></td>
+                    <td>#1 tequila in 17% of world's best bars; Impact Hot Brand</td>
+                </tr>
+                <tr>
+                    <td><strong>Lunazul</strong></td>
+                    <td>Tequila</td>
+                    <td>~1.7M cases</td>
+                    <td><span class="badge badge-green">+37%</span></td>
+                    <td>Best % growth among top tequilas; Impact Hot Brand</td>
+                </tr>
+                <tr>
+                    <td><strong>Espolon</strong></td>
+                    <td>Tequila</td>
+                    <td>~1.6M cases</td>
+                    <td><span class="badge badge-green">+15%</span></td>
+                    <td>Largest brand in Campari US portfolio</td>
+                </tr>
+                <tr>
+                    <td><strong>Crown Royal</strong></td>
+                    <td>Canadian Whisky</td>
+                    <td>~7.8M cases</td>
+                    <td><span class="badge badge-green">+3.8%</span></td>
+                    <td>Blackberry flavor drove 625K incremental cases</td>
+                </tr>
+                <tr>
+                    <td><strong>Woodford Reserve</strong></td>
+                    <td>Bourbon</td>
+                    <td>~1M+ cases</td>
+                    <td><span class="badge badge-green">+22% on-prem</span></td>
+                    <td>Surpassed Johnnie Walker at Union venues</td>
+                </tr>
+                <tr>
+                    <td><strong>Aperol</strong></td>
+                    <td>Liqueur</td>
+                    <td>Growing</td>
+                    <td><span class="badge badge-green">+11%</span></td>
+                    <td>24% of Campari's total portfolio; #1 specialty spirits globally</td>
+                </tr>
+                <tr>
+                    <td><strong>Lalo Tequila</strong></td>
+                    <td>Tequila</td>
+                    <td>~155K cases</td>
+                    <td><span class="badge badge-green">+140%</span></td>
+                    <td>Acquired by Tito's Sept 2025</td>
+                </tr>
+                <tr>
+                    <td><strong>Casamigos</strong></td>
+                    <td>Tequila</td>
+                    <td>~2.4M cases</td>
+                    <td><span class="badge badge-red">-20.7%</span></td>
+                    <td>Sold for $1B in 2017; peaked at ~3M cases; now resetting post-celebrity-fatigue. See case study.</td>
+                </tr>
+                <tr>
+                    <td><strong>Smirnoff</strong></td>
+                    <td>Vodka</td>
+                    <td>~8M cases</td>
+                    <td><span class="badge badge-red">-5%</span></td>
+                    <td>Commoditized; overtaken by Tito's</td>
+                </tr>
+                <tr>
+                    <td><strong>Svedka</strong></td>
+                    <td>Vodka</td>
+                    <td>~5M+ cases</td>
+                    <td><span class="badge badge-red">-3%</span></td>
+                    <td>Value positioning losing to RTD substitution</td>
+                </tr>
+                <tr>
+                    <td><strong>Jose Cuervo</strong></td>
+                    <td>Tequila</td>
+                    <td>~8.9M cases</td>
+                    <td><span class="badge badge-red">-6.4%</span></td>
+                    <td>Still #1 volume but shedding cases; brand fatigue</td>
+                </tr>
+                <tr>
+                    <td><strong>New Amsterdam</strong></td>
+                    <td>Vodka</td>
+                    <td>~5.3M cases</td>
+                    <td><span class="badge badge-red">-2%</span></td>
+                    <td>No origin story, no cultural moment</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Sources -->
+    <div class="sources">
+        <h3>Underlying Data Sources</h3>
+        <div class="sources-grid">
+            <a href="https://data.dtu.dk/articles/dataset/WineSensed_Learning_to_Taste_A_Multimodal_Wine_Dataset/23376560">WineSensed Dataset - ~824K Wine Reviews &amp; Ratings (DTU Research Data)</a>
+            <a href="https://data.ct.gov/Public-Safety/Liquor-Brands/u6ds-fzyp">Connecticut State Liquor Brand Registrations (CT Open Data)</a>
+            <a href="https://www.kaggle.com/datasets/residentmario/iowa-liquor-sales">Iowa Liquor Sales - 12M+ Transaction Records (Kaggle)</a>
+            <a href="https://www.kaggle.com/datasets/oscarm524/warehouse-and-retail-sales-of-liquor-and-alcohol">Warehouse &amp; Retail Liquor Sales Dataset (Kaggle)</a>
+            <a href="https://figshare.com/articles/dataset/Wine_Consumer_Behavior/24899070">Wine Consumer Behavior Survey Dataset (Figshare)</a>
+            <a href="https://www.chicagobooth.edu/research/kilts/research-data/nielseniq">NielsenIQ Consumer Panel &amp; Scanner Data (Kilts Center, Chicago Booth)</a>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Industry Data Providers</h3>
+        <div class="sources-grid">
+            <a href="https://www.nabca.org/">NABCA - National Alcohol Beverage Control Association</a>
+            <a href="https://www.nabca.org/control-state-results-0">NABCA - Control State Results Dashboard</a>
+            <a href="https://distilledspirits.org/">DISCUS - Distilled Spirits Council of the United States</a>
+            <a href="https://www.distilledspirits.org/news/annual-economic-briefing/">DISCUS - Annual Economic Briefing</a>
+            <a href="https://nielseniq.com/global/en/insights/analysis/2026/2025-beverage-alcohol-year-in-review/">NielsenIQ - 2025 Beverage Alcohol Year in Review</a>
+            <a href="https://www.theiwsr.com/">IWSR - International Wine &amp; Spirit Research</a>
+            <a href="https://www.impactdatabank.com/">Impact Databank (Shanken Communications)</a>
+            <a href="https://www.shankennewsdaily.com/">Shanken News Daily</a>
+            <a href="https://drinksint.com/">Drinks International - Brands Reports</a>
+            <a href="https://cgastrategy.com/">CGA Strategy - On-Premise Data &amp; Insights</a>
+            <a href="https://www.circana.com/">Circana (formerly IRI) - Retail &amp; Consumer Data</a>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Cited Articles &amp; Reports</h3>
+        <div class="sources-grid">
+            <a href="https://www.shankennewsdaily.com/2025/08/11/38060/impacts-hot-brand-spirits-continuing-to-climb-at-mid-year/">Shanken News Daily - Impact Hot Brands Spirits 2025</a>
+            <a href="https://www.shankennewsdaily.com/2025/03/31/37173/exclusive-tequila-rtds-lead-the-way-among-impacts-hot-brand-spirits/">Shanken - Tequila &amp; RTDs Lead Hot Brands</a>
+            <a href="https://www.shankennewsdaily.com/2025/09/15/38272/exclusive-tequila-whiskey-rtd-categories-lead-impacts-hot-prospects-spirits-list/">Shanken - Hot Prospects Spirits List 2025</a>
+            <a href="https://www.cnbc.com/2026/02/05/tequila-canned-cocktails-top-selling-liquors-2025.html">CNBC - Top Selling Liquors 2025</a>
+            <a href="https://www.thespiritsbusiness.com/2026/02/spirits-sales-fall-2-2-in-us-in-2025/">The Spirits Business - US Spirits Sales Fall 2.2% in 2025</a>
+            <a href="https://www.thespiritsbusiness.com/2026/02/spirits-sales-in-control-states-end-2025-in-decline/">The Spirits Business - Control States End 2025 in Decline</a>
+            <a href="https://www.thespiritsbusiness.com/2025/02/diageo-goes-back-to-basics-with-casamigos/">The Spirits Business - Diageo Goes Back to Basics with Casamigos</a>
+            <a href="https://www.thespiritsbusiness.com/2025/06/top-10-best-selling-tequila-brand-champions/">The Spirits Business - Top 10 Tequila Brand Champions</a>
+            <a href="https://www.thespiritsbusiness.com/2025/06/the-top-10-biggest-selling-rtd-brand-champions-2025/">The Spirits Business - Top 10 RTD Brand Champions 2025</a>
+            <a href="https://drinksint.com/news/fullstory.php/aid/11552/Brands_Report_2025:_Tequila.html">Drinks International - Brands Report 2025: Tequila</a>
+            <a href="https://drinksint.com/news/fullstory.php/aid/11888/Has_Casamigos_tequila_spiked_.html">Drinks International - Has Casamigos Spiked?</a>
+            <a href="https://nielseniq.com/global/en/insights/commentary/2025/on-trend-in-the-on-premise-whats-stirring-americas-cocktail-culture/">NielsenIQ - On-Premise Cocktail Culture</a>
+            <a href="https://nielseniq.com/global/en/insights/analysis/2026/five-consumer-trends-shaping-us-on-premise-spirit-sales/">NielsenIQ/CGA - Five Consumer Trends Shaping On-Premise 2025</a>
+            <a href="https://nielseniq.com/global/en/insights/analysis/2025/high-priced-spirits-gain-share-as-consumers-trade-up-in-us-bars-clubs-and-restaurants/">NielsenIQ - High-Priced Spirits Gain Share On-Premise</a>
+            <a href="https://cgastrategy.com/five-consumer-trends-shaping-2025-us-on-premise-spirit-sales/">CGA Strategy - Five Consumer Trends 2025</a>
+            <a href="https://www.circana.com/post/americans-drinking-less-2025">Circana - Americans Drinking Less 2025</a>
+            <a href="https://vinepair.com/articles/most-popular-tequila-brands-2025/">VinePair - Most Popular Tequila Brands 2025</a>
+            <a href="https://bevinfogroup.com/2025/05/05/our-2025-spirits-growth-brands-awards-winners/">Beverage Info Group - 2025 Spirits Growth Brands Awards</a>
+            <a href="https://www.bevindustry.com/articles/97624-2025-state-of-the-beverage-industry-evolving-consumer-tastes-shape-wine-spirits-performance">Beverage Industry - 2025 State of the Industry</a>
+            <a href="https://www.prnewswire.com/news-releases/elijah-craig-barrel-proof-rye-named-whisky-advocates-2025-whisky-of-the-year-302634355.html">Elijah Craig Barrel Proof Rye - Whisky of the Year 2025</a>
+            <a href="https://heavenhill.com/news-and-notes/heaven-hill-brands-unveils-refreshed-corporate-brand-and-opens-new-louisville-corporate-office/">Heaven Hill - 2025 Spirits Supplier of the Year</a>
+            <a href="https://brandingstrategyinsider.com/aperol-spritz-offers-lessons-in-brand-growth/">Branding Strategy Insider - Aperol Spritz Brand Growth Lessons</a>
+            <a href="https://www.marketingweek.com/aperol-consistency-build-giant/">Marketing Week - Aperol Consistency Builds a Giant</a>
+            <a href="https://slate.com/life/2025/11/titos-vodka-handmade-recipes-price-lalo-tequila.html">Slate - How Tito's Vodka Gets Away With It</a>
+            <a href="https://www.marketingdive.com/news/titos-vodka-spokescart-spirits-marketing-brand-platform/704438/">Marketing Dive - Tito's Vodka Spokescart Campaign</a>
+            <a href="https://www.thestreet.com/retail/titos-vodka-makes-major-purchase-to-take-on-tequila-market">TheStreet - Tito's Acquires LALO Tequila</a>
+            <a href="https://beveragetradenetwork.com/en/article-base/articles/the-hunt-for-authentic-agave-the-rising-demand-for-additive-free-tequila-in-the-u-s--785.htm">BTN - Rising Demand for Additive-Free Tequila</a>
+            <a href="https://daily.sevenfifty.com/the-11-best-additive-free-tequilas-according-to-experts/">SevenFifty Daily - Best Additive-Free Tequilas 2025</a>
+            <a href="https://daily.sevenfifty.com/5-cocktail-and-spirits-industry-trends-to-watch-in-2025/">SevenFifty Daily - 5 Spirits Industry Trends 2025</a>
+            <a href="https://bottleraiders.com/agave/tequila/don-julio-sales-soar/">Bottle Raiders - Don Julio Sales Soar</a>
+            <a href="https://bottleraiders.com/agave/tequila/casamigos-tequila-and-johnnie-walker-scotch-take-double-digit-sales-tumbles-in-the-u-s/">Bottle Raiders - Casamigos Double-Digit Sales Tumble</a>
+            <a href="https://adage.com/brand-marketing/food-beverage/aa-george-clooney-casamigos-tequila-brand-rebound-strategy/">Ad Age - Casamigos Rebound Strategy</a>
+            <a href="https://fortune.com/2024/02/14/uncle-nearest-black-owned-whiskey-liquor-bhm-founder/">Fortune - Uncle Nearest $900M Valuation</a>
+            <a href="https://www.gourmetpro.co/blog/guide-to-us-spirits-market">GourmetPro - Guide to US Spirits Market 2025</a>
+            <a href="https://www.mordorintelligence.com/industry-reports/craft-spirits-market">Mordor Intelligence - US Craft Spirits Market</a>
+            <a href="https://bartendersbusiness.com/en/articles/insights-1/premiumization-in-the-u-s-spirits-industry-still-thriving-or-reaching-its-peak-609.htm">Bartenders Business - Premiumization Reaching Its Peak?</a>
+            <a href="https://thebourbonculture.com/whiskey-info/2026-allocated-bourbon-secondary-price-guide/">Bourbon Culture - 2026 Allocated Bourbon Price Guide</a>
+            <a href="https://www.theiwsr.com/insight/dont-blame-gen-z-as-challenges-persist-younger-legal-drinking-age-consumers-are-re-engaging-with-alcohol/">IWSR - Gen Z Re-Engaging with Alcohol</a>
+            <a href="https://www.theiwsr.com/insight/status-spirits-decline-more-cyclical-than-structural/">IWSR - Status Spirits Decline More Cyclical Than Structural</a>
+            <a href="https://www.ohbev.com/blog/gen-z-alcohol-trends-consumption-and-marketing">OhBev - Gen Z Alcohol Trends 2025</a>
+            <a href="https://therumlab.com/us-spirits-de-premiumization-whats-really-happening-behind-the-numbers/">The Rum Lab - US Spirits De-Premiumization</a>
+            <a href="https://overproof.com/2025/02/12/discus-2025-economic-briefing-spirits-industry/">Overproof - DISCUS 2025 Economic Briefing</a>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    Spirits Brand Success Analysis &mdash; Data through Full-Year 2025 &mdash; Published February 2026
+</footer>
+
+<script>
+    // Chart 1: Brand Growth Comparison
+    const growthCtx = document.getElementById('growthChart').getContext('2d');
+
+    // Spirits brands first (sorted by growth), then RTDs at the end
+    const brands = [
+        // Spirits brands
+        'Lalo', 'Mi Campo', 'Lunazul', 'Don Julio',
+        '1792', 'Woodford Res.', 'Espolon', 'Aperol',
+        'Crown Royal', 'Tito\'s', 'New Amsterdam', 'Svedka',
+        'Absolut', 'Smirnoff', 'Jose Cuervo', 'Casamigos',
+        // RTDs (separated)
+        'Surfside (RTD)', 'High Noon (RTD)'
+    ];
+
+    const growthValues = [
+        140, 55, 37, 32,
+        25, 22, 15, 11,
+        3.8, 0, -2, -3,
+        -3.3, -5, -6.4, -20.7,
+        270, 11.7
+    ];
+
+    const barColors = growthValues.map((v, i) =>
+        i >= 16 ? 'rgba(79, 70, 229, 0.7)' :
+        v > 0 ? 'rgba(22, 163, 74, 0.75)' :
+        v === 0 ? 'rgba(217, 119, 6, 0.75)' :
+        'rgba(220, 38, 38, 0.75)'
+    );
+
+    const borderColors = growthValues.map((v, i) =>
+        i >= 16 ? 'rgba(79, 70, 229, 1)' :
+        v > 0 ? 'rgba(22, 163, 74, 1)' :
+        v === 0 ? 'rgba(217, 119, 6, 1)' :
+        'rgba(220, 38, 38, 1)'
+    );
+
+    new Chart(growthCtx, {
+        type: 'bar',
+        data: {
+            labels: brands,
+            datasets: [{
+                label: 'YoY Growth %',
+                data: growthValues,
+                backgroundColor: barColors,
+                borderColor: borderColors,
+                borderWidth: 1,
+                borderRadius: 4
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: function(ctx) {
+                            const v = ctx.parsed.x;
+                            return (v > 0 ? '+' : '') + v + '%';
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: { color: 'rgba(0, 0, 0, 0.06)' },
+                    ticks: {
+                        color: '#5f6776',
+                        callback: function(v) { return (v > 0 ? '+' : '') + v + '%'; }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Year-over-Year Growth (%). Purple = RTD brands.',
+                        color: '#5f6776'
+                    }
+                },
+                y: {
+                    grid: { display: false },
+                    ticks: { color: '#1a1d27', font: { weight: '500' } }
+                }
+            }
+        }
+    });
+
+    // Resize chart 1 for number of bars
+    document.getElementById('growthChart').parentElement.style.height = '520px';
+
+</script>
+
+</body>
+</html>
